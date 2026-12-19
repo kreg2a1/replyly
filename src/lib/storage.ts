@@ -6,41 +6,25 @@ const STYLE_KEY = 'replyly_style_v1';
 const INITIALIZED_KEY = 'replyly_initialized_v1';
 const MAX_HISTORY_PER_CONTACT = 10;
 
-const DEMO_CONTACT: Contact = {
-  id: 'demo-twinby-1',
-  name: 'Алина (Twinby)',
-  relationship: 'Дейтинг',
-  memory:
-    'Познакомились пару дней назад, общается легко, но иногда пропадает на весь вечер. Цель — спокойно позвать на кофе на этой неделе.',
-  history: [
-    {
-      id: 'demo-hist-1',
-      date: new Date().toISOString(),
-      summary: 'Скинула короткое видео без текста поздно вечером',
-      verdictAction: 'react_only',
-      copiedOptionLabel: 'С лёгкой иронией',
-      copiedReply: 'это намек или просто алгоритм закинул',
-    },
-  ],
-  updatedAt: new Date().toISOString(),
-};
-
 export function loadContacts(): Contact[] {
   try {
     const initialized = localStorage.getItem(INITIALIZED_KEY);
     const raw = localStorage.getItem(CONTACTS_KEY);
 
     if (!initialized && !raw) {
-      const initial = [DEMO_CONTACT];
       localStorage.setItem(INITIALIZED_KEY, '1');
-      localStorage.setItem(CONTACTS_KEY, JSON.stringify(initial));
-      return initial;
+      localStorage.setItem(CONTACTS_KEY, JSON.stringify([]));
+      return [];
     }
 
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed;
+    const cleaned = parsed.filter((c) => c && c.id !== 'demo-twinby-1');
+    if (cleaned.length !== parsed.length) {
+      localStorage.setItem(CONTACTS_KEY, JSON.stringify(cleaned));
+    }
+    return cleaned;
   } catch {
     return [];
   }
