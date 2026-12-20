@@ -527,7 +527,7 @@ export function AnalyzeTab({
           <span className="block text-xs font-medium text-[#9CA3AF]">
             Цель хода
           </span>
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <div className="flex flex-wrap gap-1.5">
             {GOAL_MODES.map((mode) => {
               const active = goalMode === mode.id;
               return (
