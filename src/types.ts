@@ -10,6 +10,7 @@ export interface ReplyOption {
 }
 
 export interface AnalysisResult {
+  context_read?: string;
   verdict_action: VerdictAction;
   verdict_text: string;
   detected_intent: string;

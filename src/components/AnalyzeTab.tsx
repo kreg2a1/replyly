@@ -591,7 +591,12 @@ export function AnalyzeTab({
             <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#8B92A5]">
               Что происходит
             </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#E5E7EB]">
+            {result.context_read && (
+              <p className="mt-1.5 border-l-2 border-[#E5487B]/50 pl-2.5 text-xs leading-relaxed text-[#9CA3AF]">
+                {result.context_read}
+              </p>
+            )}
+            <p className="mt-2 text-sm leading-relaxed text-[#E5E7EB]">
               {result.detected_intent}
             </p>
           </div>
