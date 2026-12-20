@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type, type Part, type Schema } from '@google/genai';
-import { DEFAULT_GEMINI_MODEL, LENGTH_MODES } from '../config';
-import type { AnalysisResult, LengthMode, ReplyOption, ReplyOptionId, VerdictAction } from '../types';
+import { DEFAULT_GEMINI_MODEL, GOAL_MODES, LENGTH_MODES } from '../config';
+import type { AnalysisResult, GoalMode, LengthMode, ReplyOption, ReplyOptionId, VerdictAction } from '../types';
 
 const BASE_SYSTEM_PROMPT = `Ты — личный советник по перепискам для 20-летнего парня. Твоя задача — выдать ответы на уровне максимально харизматичного, дерзкого и на 100% уверенного в себе парня, который ощущается как главный приз в диалоге.
 
@@ -32,6 +32,7 @@ const BASE_SYSTEM_PROMPT = `Ты — личный советник по пере
 
 export interface AnalyzePayload {
   model?: string;
+  goalMode?: GoalMode;
   contextText?: string;
   image?: {
     base64: string;
@@ -158,6 +159,11 @@ export function buildSystemInstruction(payload: AnalyzePayload): string {
 
   if (payload.style.stopWords.trim()) {
     parts.push(`- Стоп-слова и кринж (КАТЕГОРИЧЕСКИ НЕ ИСПОЛЬЗУЙ в ответах): ${payload.style.stopWords.trim()}`);
+  }
+
+  const goalMeta = GOAL_MODES.find((g) => g.id === payload.goalMode);
+  if (goalMeta?.promptRule) {
+    parts.push('', goalMeta.promptRule);
   }
 
   if (payload.contact) {

@@ -11,13 +11,14 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
-import { GEMINI_MODEL, REFINE_ACTIONS, VERDICT_META } from '../config';
+import { GEMINI_MODEL, GOAL_MODES, REFINE_ACTIONS, VERDICT_META } from '../config';
 import { analyzeDialogue, type ProxyHealthStatus } from '../lib/geminiClient';
 import { compressImageFile } from '../lib/imageUtils';
 import type {
   AnalysisResult,
   CompressedImage,
   Contact,
+  GoalMode,
   HistoryItem,
   RefineAction,
   StyleSettings,
@@ -84,6 +85,7 @@ export function AnalyzeTab({
   const [isCompressing, setIsCompressing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [contextText, setContextText] = useState('');
+  const [goalMode, setGoalMode] = useState<GoalMode>('auto');
 
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [refiningId, setRefiningId] = useState<RefineAction | null>(null);
@@ -202,6 +204,7 @@ export function AnalyzeTab({
         localApiKey: styleSettings.localApiKey,
         proxyHealth,
         payload: {
+          goalMode,
           contextText: trimmedContext,
           image: image
             ? { base64: image.base64, mimeType: image.mimeType }
@@ -263,6 +266,7 @@ export function AnalyzeTab({
         localApiKey: styleSettings.localApiKey,
         proxyHealth,
         payload: {
+          goalMode,
           contextText: analyzedContextSnapshot,
           image: null, // Без повторной загрузки скриншота
           contact: buildContactPayload(targetContact),
@@ -516,6 +520,32 @@ export function AnalyzeTab({
             placeholder="Например: «опять скинула тикток без текста» или «пора звать на кофе»"
             className="w-full resize-none rounded-xl border border-[#262A34] bg-[#0E0F12] px-3.5 py-2.5 text-sm text-white placeholder-[#6B7280] focus:border-[#E5487B] focus:outline-none"
           />
+        </div>
+
+        {/* Режим «Выбор цели» перед разбором */}
+        <div className="space-y-1.5">
+          <span className="block text-xs font-medium text-[#9CA3AF]">
+            Цель хода
+          </span>
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            {GOAL_MODES.map((mode) => {
+              const active = goalMode === mode.id;
+              return (
+                <button
+                  key={mode.id}
+                  type="button"
+                  onClick={() => setGoalMode(mode.id)}
+                  className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition active:scale-95 ${
+                    active
+                      ? 'border-[#E5487B] bg-[#E5487B]/15 text-[#F48FB1]'
+                      : 'border-[#262A34] bg-[#0E0F12] text-[#9CA3AF] hover:text-white'
+                  }`}
+                >
+                  {mode.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {validationHint && (

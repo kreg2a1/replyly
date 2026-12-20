@@ -52,12 +52,15 @@ export interface StyleSettings {
   localApiKey: string;
 }
 
+export type GoalMode = 'auto' | 'flirt' | 'meet' | 'cool_down' | 'revive';
+
 export type RefineAction =
   | 'shorter'
   | 'bolder'
   | 'simpler'
   | 'invite_irl'
-  | 'soft_exit';
+  | 'soft_exit'
+  | 'revive';
 
 export type TabId = 'analyze' | 'contacts' | 'style';
 
