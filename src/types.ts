@@ -1,6 +1,6 @@
 export type VerdictAction = 'reply_now' | 'wait' | 'react_only' | 'ignore';
 
-export type ReplyOptionId = 'calm' | 'irony' | 'distance';
+export type ReplyOptionId = 'calm' | 'irony' | 'distance' | 'flirt';
 
 export interface ReplyOption {
   id: ReplyOptionId;

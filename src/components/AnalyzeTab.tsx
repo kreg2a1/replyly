@@ -347,7 +347,7 @@ export function AnalyzeTab({
               Советник
             </h1>
             <p className="text-xs text-[#8B92A5]">
-              Трезвый разбор и дерзкий точный ход
+              Трезвый разбор и 4 уверенных хода
             </p>
           </div>
         </div>
@@ -631,11 +631,11 @@ export function AnalyzeTab({
             </p>
           </div>
 
-          {/* 3 карточки вариантов ответа в стиле Replyly */}
+          {/* 4 карточки вариантов ответа в стиле Replyly */}
           <div className="space-y-2.5">
             {result.options.map((option, idx) => {
               const isCopied = copiedOptionId === option.id;
-              const isFeatured = option.id === 'irony';
+              const isFeatured = option.id === 'irony' || option.id === 'flirt';
               return (
                 <article
                   key={option.id}
